@@ -1,12 +1,12 @@
 # 積み重ねたブロックを、崩さずに運ぶ
 
-日本語 · [English](README.en.md)　｜　[動画 70.5 秒](https://www.youtube.com/watch?v=hS34eNkm5VM) · [技術報告書 4 ページ](delivery/説明資料_PAI最終課題_shigin123.pdf) · [実行記録](examples/validated_multistep_run/)
+日本語 · [English](README.en.md)　｜　[映像と位置データを再生](https://fengmc2001.github.io/ja/physical-ai/) · [動画 70.5 秒](https://www.youtube.com/watch?v=hS34eNkm5VM) · [技術報告書 4 ページ](delivery/説明資料_PAI最終課題_shigin123.pdf) · [実行記録](examples/validated_multistep_run/)
 
 青と黄色を別々のトレーに置き、青を押し出して、その上に黄色を積む。最後は重ねたまま二つを運びます。途中で赤いブロックを動かすと失敗です。
 
 初期画像と日本語・英語・中国語が混じった一つの指示を Qwen3-VL に渡し、生成された手順を Genesis のロボットアームで実行しました。
 
-[![青と黄色のブロックを分けて置き、積み重ねて一緒に運ぶ様子](docs/recorded-run.gif)](https://www.youtube.com/watch?v=hS34eNkm5VM)
+[![青と黄色のブロックを分けて置き、積み重ねて一緒に運ぶ様子](docs/recorded-run.gif)](https://fengmc2001.github.io/ja/physical-ai/)
 
 *実際のシミュレーション記録を約 12 倍速で再生。[等速の記録](examples/validated_multistep_run/simulation.mp4)もあります。*
 

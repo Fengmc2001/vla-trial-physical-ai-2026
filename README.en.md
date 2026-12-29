@@ -1,12 +1,12 @@
 # Moving a stack of blocks without knocking it over
 
-[日本語](README.md) · English　|　[Watch the 70.5 s demo](https://www.youtube.com/watch?v=hS34eNkm5VM) · [Four-page report in Japanese](delivery/説明資料_PAI最終課題_shigin123.pdf) · [Run data](examples/validated_multistep_run/)
+[日本語](README.md) · English　|　[Replay with position data](https://fengmc2001.github.io/physical-ai/) · [Watch the 70.5 s demo](https://www.youtube.com/watch?v=hS34eNkm5VM) · [Four-page report in Japanese](delivery/説明資料_PAI最終課題_shigin123.pdf) · [Run data](examples/validated_multistep_run/)
 
 Put the blue and yellow blocks on separate trays. Push blue off its tray, stack yellow on top, then carry both to the other tray. Leave the red block where it is.
 
 I gave Qwen3-VL one camera image and a single instruction that switched between Japanese, English and Chinese. A simulated Franka Panda arm executed the resulting plan in Genesis.
 
-[![The arm sorts two blocks, stacks them and carries the pair to the second tray](docs/recorded-run.gif)](https://www.youtube.com/watch?v=hS34eNkm5VM)
+[![The arm sorts two blocks, stacks them and carries the pair to the second tray](docs/recorded-run.gif)](https://fengmc2001.github.io/physical-ai/)
 
 *Recorded simulation at about 12× speed. [Full recording at normal speed](examples/validated_multistep_run/simulation.mp4).*
 
