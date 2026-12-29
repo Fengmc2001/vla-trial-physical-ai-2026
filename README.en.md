@@ -1,8 +1,8 @@
-# Moving a stack of blocks without knocking it over
+# Stacking two blocks and carrying them together
 
-[日本語](README.md) · English　|　[Replay with position data](https://fengmc2001.github.io/physical-ai/) · [Watch the 70.5 s demo](https://www.youtube.com/watch?v=hS34eNkm5VM) · [Four-page report in Japanese](delivery/説明資料_PAI最終課題_shigin123.pdf) · [Run data](examples/validated_multistep_run/)
+[日本語](README.md) · English · [中文简介](README.md#中文简介)　|　[Replay with position data](https://fengmc2001.github.io/physical-ai/) · [Watch the 70.5 s demo](https://www.youtube.com/watch?v=hS34eNkm5VM) · [Four-page report in Japanese](delivery/説明資料_PAI最終課題_shigin123.pdf) · [Run data](examples/validated_multistep_run/)
 
-Put the blue and yellow blocks on separate trays. Push blue off its tray, stack yellow on top, then carry both to the other tray. Leave the red block where it is.
+The arm has to put the blue and yellow blocks on separate trays, push blue off its tray, stack yellow on top and carry both to the other tray. Moving the red block counts as a failure.
 
 I gave Qwen3-VL one camera image and a single instruction that switched between Japanese, English and Chinese. A simulated Franka Panda arm executed the resulting plan in Genesis.
 
@@ -10,7 +10,7 @@ I gave Qwen3-VL one camera image and a single instruction that switched between 
 
 *Recorded simulation at about 12× speed. [Full recording at normal speed](examples/validated_multistep_run/simulation.mp4).*
 
-I built this for the final assignment of [Physical AI 応用編1](https://weblab.t.u-tokyo.ac.jp/lecture/course-list/physical-ai/advanced1/) (2026 Summer), an open course offered by the Matsuo–Iwasawa Lab at the University of Tokyo’s School of Engineering. I completed the course in November 2026.
+I built this on my own for the final assignment of [Physical AI 応用編1](https://weblab.t.u-tokyo.ac.jp/lecture/course-list/physical-ai/advanced1/) (2026 Summer), an open course offered by the Matsuo–Iwasawa Lab at the University of Tokyo’s School of Engineering. I completed the course in November 2026.
 
 ## What the model decides
 
@@ -22,15 +22,15 @@ Qwen3-VL-8B-Instruct picks the objects, the operations and their order. Here is 
 
 A [validator](src/vla_trial/schema.py) checks the arguments and rejects unknown objects or any attempt to use the red block, even as a support. Before each move, the [controller](src/vla_trial/simulation.py) reads the current object positions from Genesis and solves for joint angles using inverse kinematics. I [extended the gripper fingers](src/vla_trial/finger_extensions.py) in the simulation so they could reach both blocks at once.
 
-Why read the positions again? In a [separate trial](examples/additional_repeat_run/actions.json), the model issued the same pick-and-place command three times. The first move shifted the block by about 163 mm. Reusing the original coordinates would have sent the gripper to an empty spot.
+In a [separate trial](examples/additional_repeat_run/actions.json), the model issued the same pick-and-place command three times. The first move shifted the block by about 163 mm. Reusing the original coordinates would have sent the gripper to an empty spot.
 
 ## Did the stack stay together?
 
-The last frame can show where the blocks ended up. To check what happened in transit, I aligned 1,202 position samples with the recorded start and end of each action and applied the [predefined criteria](configs/tasks/multistep_stack_mixed.json).
+The last frame only shows where the blocks ended up. To check what happened in transit, I aligned 1,202 position samples with the recorded start and end of each action and applied the [predefined criteria](configs/tasks/multistep_stack_mixed.json).
 
 | Measurement | One run with a fixed layout |
 | --- | ---: |
-| Milestone checks across five actions | 7 of 7 passed |
+| Criteria met across five actions | 7 of 7 |
 | Distance the blue block was pushed | 175.989 mm |
 | Largest horizontal offset between block centers in transit | 0.266 mm across 389 samples |
 | Maximum displacement of the red block | Under 0.001 mm |
