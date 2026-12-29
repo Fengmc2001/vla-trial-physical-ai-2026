@@ -1,0 +1,25 @@
+name: Check the recorded run
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Verify the camera input, plan and recorded motion
+        run: python scripts/verify_demo.py
+      - name: Run CPU tests
+        env:
+          PYTHONPATH: src
+          CUDA_VISIBLE_DEVICES: ""
+        run: python -m unittest discover -s tests
